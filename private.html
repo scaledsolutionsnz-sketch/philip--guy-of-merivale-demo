@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Share your feedback | Philip &amp; Guy of Merivale</title>
+<meta name="description" content="Tell us how we can do better at Philip & Guy of Merivale." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23221C18'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' fill='%23A87A47' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="nav scrolled">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-name">Philip &amp; Guy</span>
+      <span class="brand-sub">of Merivale</span>
+    </a>
+    <nav class="nav-links">
+      <a class="navlink" href="index.html#services">Services</a>
+      <a class="navlink" href="index.html#about">About</a>
+      <a class="navlink" href="index.html#contact">Contact</a>
+      <a class="btn btn-primary" href="index.html">Back to site</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="review-stage">
+  <div class="review-box">
+    <div class="review-card-wrap reveal in" id="formWrap">
+      <span class="eyebrow">In confidence</span>
+      <h1>Tell us what went wrong</h1>
+      <p>Thanks for being honest — this comes straight to the salon, not a public page, so we can put it right.</p>
+      <form action="https://formsubmit.co/lamour.hair.specalist@gmail.com" method="POST" id="privateForm" style="text-align:left;margin-top:10px;">
+        <input type="hidden" name="_subject" value="Private feedback — Philip & Guy of Merivale" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required placeholder="Your name" /></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@email.co.nz" /></div>
+        <div class="field">
+          <label for="rating">Your rating</label>
+          <select id="rating" name="rating">
+            <option value="1">★ — 1 star</option>
+            <option value="2">★★ — 2 stars</option>
+            <option value="3">★★★ — 3 stars</option>
+          </select>
+        </div>
+        <div class="field"><label for="feedback">What could we have done better?</label><textarea id="feedback" name="feedback" required placeholder="Tell us what happened and how we can make it right."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send feedback</button>
+      </form>
+    </div>
+
+    <div class="review-card-wrap success-state" id="successState">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2>Thank you</h2>
+      <p>We've received your feedback and someone from Philip &amp; Guy will be in touch. We genuinely appreciate the chance to make it right.</p>
+      <a href="index.html" class="btn btn-primary" style="margin-top:24px;">Back to home</a>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Pre-fill rating from ?rating=
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var r = p.get('rating');
+    if (r && ['1','2','3'].indexOf(r) !== -1) {
+      var sel = document.getElementById('rating');
+      if (sel) sel.value = r;
+    }
+  })();
+
+  // Show success state via AJAX submit (no redirect)
+  var form = document.getElementById('privateForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function () { showSuccess(); })
+      .catch(function () { showSuccess(); });
+  });
+  function showSuccess() {
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('successState').classList.add('show');
+  }
+</script>
+<script src="main.js"></script>
+</body>
+</html>
